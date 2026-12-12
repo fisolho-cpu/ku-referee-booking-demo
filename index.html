@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b45">
+  <meta name="description" content="ระบบบริหารจัดการและจองผู้ตัดสินกีฬา มหาวิทยาลัยเกษตรศาสตร์">
+  <title>KU Referee Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#" aria-label="KU Referee Booking หน้าหลัก">
+      <span class="logo" aria-hidden="true">KU</span>
+      <span class="brand-copy">
+        <strong>KU Referee Booking</strong>
+        <span>ระบบบริหารจัดการและจองผู้ตัดสินกีฬา</span>
+      </span>
+    </a>
+    <span class="university-label">มหาวิทยาลัยเกษตรศาสตร์</span>
+  </header>
+
+  <main class="container">
+    <section id="authSection" class="card auth-card">
+      <div class="card-heading">
+        <span class="eyebrow">KU SPORTS</span>
+        <h1 id="formTitle">สมัครสมาชิก</h1>
+        <p class="subtitle">มหาวิทยาลัยเกษตรศาสตร์</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="เลือกการใช้งาน">
+        <button type="button" role="tab" aria-selected="true" aria-controls="registerForm"
+          id="registerTab" class="active">สมัครสมาชิก</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="loginForm"
+          id="loginTab">เข้าสู่ระบบ</button>
+      </div>
+
+      <form id="registerForm" class="form-panel">
+        <label for="studentId">รหัสประจำตัว / รหัสนิสิต</label>
+        <input type="text" id="studentId" name="studentId" placeholder="กรอกรหัสประจำตัว"
+          autocomplete="username" required>
+
+        <label for="fullName">ชื่อ-นามสกุล</label>
+        <input type="text" id="fullName" name="fullName" placeholder="กรอกชื่อและนามสกุล"
+          autocomplete="name" required>
+
+        <label for="registerRole">ประเภทบัญชี</label>
+        <select id="registerRole" name="role">
+          <option value="ผู้ประสานงาน">ผู้ประสานงาน</option>
+          <option value="ผู้ตัดสิน">ผู้ตัดสิน</option>
+          <option value="ผู้ดูแลระบบ">ผู้ดูแลระบบ</option>
+        </select>
+
+        <label for="registerPassword">รหัสผ่าน</label>
+        <input type="password" id="registerPassword" name="password"
+          placeholder="กำหนดรหัสผ่าน"
+          autocomplete="new-password" minlength="4" required>
+
+        <button type="submit" class="main-btn">สมัครสมาชิก</button>
+      </form>
+
+      <form id="loginForm" class="form-panel hidden">
+        <label for="loginId">รหัสประจำตัว / รหัสนิสิต</label>
+        <input type="text" id="loginId" name="studentId" placeholder="กรอกรหัสประจำตัว"
+          autocomplete="username" required>
+
+        <label for="loginPassword">รหัสผ่าน</label>
+        <input type="password" id="loginPassword" name="password" placeholder="กรอกรหัสผ่าน"
+          autocomplete="current-password" required>
+
+        <button type="submit" class="main-btn">เข้าสู่ระบบ</button>
+      </form>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <p class="demo-note">เดโมสำหรับทดลองเท่านั้น ข้อมูลบัญชีเก็บไว้ในเบราว์เซอร์เครื่องนี้</p>
+    </section>
+
+    <section id="dashboard" class="card dashboard-card hidden" aria-live="polite">
+      <div class="welcome-icon" aria-hidden="true">✓</div>
+      <span class="eyebrow">KU SPORTS</span>
+      <h1>ยินดีต้อนรับ</h1>
+      <h2 id="userName"></h2>
+      <p id="dashboardRole" class="role-badge"></p>
+      <hr>
+      <h3 class="menu-title">เมนูการใช้งาน</h3>
+      <div id="dashboardContent" class="dashboard-content"></div>
+      <button type="button" id="logoutButton" class="logout-btn">ออกจากระบบ</button>
+    </section>
+  </main>
+
+  <footer>
+    <span>KU Referee Booking</span>
+    <span>Kasetsart University</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
